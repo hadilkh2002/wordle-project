@@ -40,6 +40,8 @@ Run the solver:
 
 bash
 ./bin/solver
+```
+
 
 Requirements:
 
@@ -54,6 +56,7 @@ amina manar rouibah
 
 Execution example:
 
+```
 ➜  wordle-project nano src/wordle.c
 
 ➜  wordle-project make clean
