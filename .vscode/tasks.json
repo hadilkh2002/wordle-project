@@ -1,0 +1,102 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Wordle Game",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-Wall",
+                "-Wextra",
+                "-std=c99",
+                "-g",
+                "${workspaceFolder}/src/main_game.c",
+                "${workspaceFolder}/src/wordle.c",
+                "${workspaceFolder}/src/utils.c",
+                "-o",
+                "${workspaceFolder}/bin/wordle.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build Solver",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-Wall",
+                "-Wextra",
+                "-std=c99",
+                "-g",
+                "${workspaceFolder}/src/solver.c",
+                "${workspaceFolder}/src/wordle.c",
+                "${workspaceFolder}/src/utils.c",
+                "-o",
+                "${workspaceFolder}/bin/solver.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build All",
+            "dependsOn": ["Build Wordle Game", "Build Solver"],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "Remove-Item -Recurse -Force ${workspaceFolder}/bin -ErrorAction SilentlyContinue"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Game",
+            "type": "shell",
+            "command": "${workspaceFolder}/bin/wordle.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": ["Build Wordle Game"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Solver",
+            "type": "shell",
+            "command": "${workspaceFolder}/bin/solver.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": ["Build Solver"],
+            "problemMatcher": []
+        }
+    ]
+}
